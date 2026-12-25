@@ -222,7 +222,7 @@
       </div>
       <h1>Política de Privacidade</h1>
       <p>Quais dados o aplicativo trata, onde ficam, quando saem do seu aparelho e como apagá-los</p>
-      <div class="badge-status">Última atualização: 1º de novembro de 2026 · Versão 1.1.0</div>
+      <div class="badge-status">Última atualização: 24 de dezembro de 2026 · Versão 1.2.0</div>
     </div>
   </header>
 
@@ -326,11 +326,11 @@
         <li><strong>Desconectar:</strong> o aplicativo pede à Google que revogue a autorização e apaga os tokens do aparelho. Se não houver internet, os tokens locais são apagados mesmo assim, mas a revogação na Google pode não concluir. Nesse caso, você pode revogar o acesso em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>. A planilha no seu Drive não é apagada pelo aplicativo.</li>
       </ul>
 
-      <h3>3.2. BrasilAPI (nome do emitente pelo CNPJ)</h3>
+      <h3>3.2. Consulta de CNPJ (nome do emitente)</h3>
       <ul>
-        <li><strong>Quando ocorre:</strong> ao registrar uma nota fiscal que tenha CNPJ do emitente informado e o campo do nome do emitente em branco. Nesse caso, o aplicativo consulta o CNPJ na BrasilAPI (brasilapi.com.br) para preencher o nome. Não é preciso tocar em nenhum botão.</li>
-        <li><strong>O que é enviado:</strong> o CNPJ do emitente, que é um dado público de empresa, e não dados seus. Como em qualquer conexão à internet, o serviço consegue ver o endereço IP do seu aparelho. Nenhum outro dado seu é enviado.</li>
-        <li><strong>Se a consulta falhar:</strong> a nota é salva sem o nome do emitente.</li>
+        <li><strong>Quando ocorre:</strong> quando o formulário da nota fiscal tem uma chave de acesso válida e o nome do emitente está em branco, mesmo antes de você salvar. Nesse caso, o aplicativo consulta o CNPJ na BrasilAPI (brasilapi.com.br) para preencher o nome. Se ela falhar ou não conhecer a empresa, o aplicativo tenta, nesta ordem e só até achar o nome, Minha Receita (minhareceita.org), ReceitaWS (receitaws.com.br) e CNPJ.ws (publica.cnpj.ws). Um serviço que acabou de falhar é pulado por 2 minutos. Não é preciso tocar em nenhum botão.</li>
+        <li><strong>O que é enviado:</strong> o CNPJ do emitente, que é um dado público de empresa, e não dados seus. Como em qualquer conexão à internet, cada serviço consultado consegue ver o endereço IP do seu aparelho. Nenhum outro dado seu é enviado.</li>
+        <li><strong>Se a consulta falhar:</strong> você pode digitar o nome. Se não digitar, a nota é salva sem ele.</li>
       </ul>
 
       <h3>3.3. Consulta de notas fiscais no site da SEFAZ (opcional)</h3>
@@ -340,7 +340,7 @@
         <li><strong>Botão "Navegador":</strong> se você tocar nele, o mesmo endereço, com a chave de acesso, abre no navegador do seu aparelho. A partir daí valem as regras e os cookies desse navegador, e não as da janela privada.</li>
         <li><strong>O que é lido:</strong> quando você toca em "Ler produtos", o aplicativo copia para o banco local a lista de produtos exibida na página (descrição, quantidade, unidade, valor e código), o total, o emitente e a data. Esses dados não são enviados a nós.</li>
         <li><strong>Responsabilidade do site:</strong> o site é mantido pela SEFAZ ou pelo órgão responsável, que define as regras dele. Ele pode gravar dados durante a sessão e pode exibir verificação CAPTCHA de terceiros, como o Google reCAPTCHA ou o hCaptcha, que recebem dados da página como em qualquer navegador.</li>
-        <li><strong>Conexão sem criptografia:</strong> alguns portais estaduais, como o do Acre, ainda funcionam apenas em http, sem criptografia. Nesses casos, o tráfego pode ser lido por terceiros na rede.</li>
+        <li><strong>Conexão sem criptografia:</strong> alguns portais estaduais ainda funcionam apenas em http, sem criptografia. Nesses casos, o tráfego pode ser lido por terceiros na rede.</li>
         <li><strong>Endereço de origem:</strong> o endereço aberto pode vir do QR Code do cupom e, por isso, nem sempre pertence a um portal da SEFAZ.</li>
       </ul>
     </div>
@@ -411,7 +411,7 @@
     <div class="card">
       <h2 id="secao-10">10. Segurança</h2>
       <ul>
-        <li>As conexões com a Google, a BrasilAPI e os sites da SEFAZ usam HTTPS, com exceção dos portais estaduais que funcionam apenas em http, descritos na seção 3.3.</li>
+        <li>As conexões com a Google, os serviços de consulta de CNPJ e os sites da SEFAZ usam HTTPS, com exceção dos portais estaduais que funcionam apenas em http, descritos na seção 3.3.</li>
         <li>Os tokens de acesso à Google são guardados no Android Keystore.</li>
         <li>O banco de dados local fica no espaço privado do aplicativo, que outros aplicativos não acessam pelo sistema.</li>
         <li>Nenhum sistema é totalmente imune a falhas. Se ocorrer incidente que possa afetar os seus dados, informaremos conforme exige a LGPD.</li>
@@ -442,14 +442,14 @@
       <ul>
         <li><strong>Responsável:</strong> Adriano Sales Santos</li>
         <li><strong>E-mail:</strong> <code>sales.adriano@gmail.com</code></li>
-        <li><strong>Aplicativo:</strong> Minha Contas (pacote <code>br.com.minhacontas</code>)</li>
+        <li><strong>Aplicativo:</strong> Minha Contas (pacote <code>br.dev.minhascontas</code>)</li>
       </ul>
     </div>
 
   </main>
 
   <footer>
-    <p>Minha Contas · Versão 1.1.0 · Última atualização: 1º de novembro de 2026</p>
+    <p>Minha Contas · Versão 1.2.0 · Última atualização: 24 de dezembro de 2026</p>
   </footer>
 
 </body>
