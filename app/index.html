@@ -29,7 +29,7 @@ header{border-bottom:1px solid var(--traco)}
 header .folha{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;padding-block:.75rem}
 .marca{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:1.2rem;color:var(--marca);margin-right:auto;letter-spacing:-.01em}
 .marca img{width:36px;height:36px;display:block}
-nav{display:flex;gap:1.5rem}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 nav a{display:inline-flex;align-items:center;min-height:44px}
 h1,h2{line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.5rem,6.2vw,4.25rem)}
@@ -37,10 +37,11 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .abertura{display:grid;gap:2.5rem;padding-block:3rem 4rem}
 .abertura p{max-width:34rem;color:var(--apoio);margin:1.25rem 0 0}
 .abertura .forte{color:var(--tinta);font-size:1.2rem}
-.acoes{margin-top:1.75rem}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:1.75rem}
+.abertura .loja{font-size:.95rem;color:var(--meta)}
+.link{display:inline-flex;align-items:center;min-height:48px}
 .botao{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.35rem;border-radius:10px;background:var(--acao);color:var(--sobre-acao);font-weight:600;text-decoration:none}
 .botao:hover{background:var(--marca)}
-.abertura .loja{font-size:.95rem;color:var(--meta)}
 /* a régua */
 .regua{border:1px solid var(--traco-2);border-radius:14px;background:var(--elevada);overflow:hidden;font-variant-numeric:tabular-nums lining-nums}
 fieldset{border:0;margin:0;padding:1rem;border-bottom:1px solid var(--traco)}
@@ -74,7 +75,17 @@ section>.folha{display:grid;gap:1.75rem}
 .linhas>div{padding:1rem 0;border-bottom:1px solid var(--traco)}
 .linhas>div:first-child{border-top:1px solid var(--traco-2)}
 dt{font-weight:600}dd{margin:.25rem 0 0;color:var(--apoio);max-width:40rem}
+#telas{scroll-margin-top:0;padding-bottom:0}section>.folha.unica,#telas>.folha{display:block}
+.unica{padding-bottom:2rem}
 .explica{color:var(--apoio);margin:1rem 0 0;max-width:30rem}
+/* as telas */
+.recurso{display:grid;gap:1.5rem;padding-block:2.5rem;border-top:1px solid var(--traco)}
+.recurso h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0}
+.recurso p{color:var(--apoio);margin:.75rem 0 0;max-width:34rem}
+.recurso ul{margin:1rem 0 0;padding-left:1.15rem;max-width:34rem}
+.recurso li{margin:.45rem 0;padding-left:.2rem}.recurso li::marker{color:var(--acao)}
+.tela{justify-self:center;width:100%;max-width:24rem;border:1px solid var(--traco-2);border-radius:14px;overflow:hidden;background:var(--papel)}
+.tela img{display:block;width:100%;height:auto}
 footer{border-top:1px solid var(--traco);padding-block:2rem;color:var(--meta);font-size:.95rem}
 footer .folha{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;align-items:center}
 footer span{margin-right:auto}
@@ -82,6 +93,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:58rem){
  .abertura{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4rem;align-items:center;padding-block:4.5rem 5.5rem}
  section>.folha{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4rem}
+ .recurso{grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:4rem;align-items:center;padding-block:3.5rem}
  .linhas>div{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem}dd{margin:0}
 }
 @media (max-width:26rem){.folha{padding-inline:1rem}.regua th,.regua td{padding-inline:.2rem}.regua th,.regua td{font-size:.88rem}.regua th:first-child,.regua td:first-child{padding-left:.75rem;width:3.4rem}.regua th:last-child,.regua td:last-child{padding-right:.75rem}}
@@ -91,7 +103,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header><div class="folha">
   <div class="marca"><img src="marca.svg" alt="" width="36" height="36">Minha Contas</div>
-  <nav aria-label="Principal"><a href="../manual/pt/">Manual</a><a href="../">Privacidade</a></nav>
+  <nav aria-label="Principal"><a href="#telas">Telas</a><a href="../manual/pt/">Manual</a><a href="../">Privacidade</a></nav>
 </div></header>
 <main id="conteudo">
 <div class="folha abertura">
@@ -99,7 +111,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <h1>Eu vou virar o mês?</h1>
     <p class="forte">O Minha Contas responde mostrando o saldo depois de cada lançamento, do que já passou ao que ainda vem.</p>
     <p>É um aplicativo Android de finanças pessoais. Funciona sem internet, sem criar conta e sem enviar seus dados ao desenvolvedor.</p>
-    <p class="acoes"><a class="botao" href="../manual/pt/">Ver como funciona no manual</a></p>
+    <p class="acoes"><a class="botao" href="#telas">Ver as telas</a><a class="link" href="../manual/pt/">Ler o manual</a></p>
     <p class="loja">A página na Google Play ainda não está aberta ao público. O endereço entra aqui quando abrir.</p>
   </div>
   <div>
@@ -133,14 +145,56 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </div>
 
-<section aria-labelledby="faz"><div class="folha">
-  <div><h2 id="faz">O que você controla nele</h2></div>
+<section id="telas" aria-labelledby="titulo-telas"><div class="folha unica">
+  <div><h2 id="titulo-telas">O aplicativo por dentro</h2><p class="explica">São telas da versão 1.6.4, com dados fictícios.</p></div>
+</div>
+<div class="folha">
+  <article class="recurso">
+    <div><h3>Régua de saldo</h3><p>Cada lançamento aparece em ordem de data, com o saldo que sobra depois dele. A faixa HOJE separa o que já aconteceu do que ainda vem.</p>
+      <ul><li>✓ marca o que foi pago, ! o que venceu sem pagamento e ~ o valor estimado.</li><li>Se o saldo for ficar negativo, a régua mostra em que ponto isso acontece.</li><li>Toque numa linha para abrir e editar o lançamento.</li></ul></div>
+    <picture class="tela"><source srcset="telas/regua-escuro.webp" media="(prefers-color-scheme:dark)"><img src="telas/regua-claro.webp" width="720" height="1227" loading="lazy" decoding="async" alt="Régua de saldo com lançamentos de dezembro e janeiro. A faixa HOJE, 25/12/2026, mostra saldo de 5.044,45. Abaixo dela vêm energia, internet, salário e aluguel, cada um com o saldo seguinte."></picture>
+  </article>
+  <article class="recurso">
+    <div><h3>Tela inicial</h3><p>O saldo de hoje, os próximos compromissos e o resumo do mês, sem abrir mais nada.</p>
+      <ul><li>O aviso logo abaixo do saldo diz se ele fica negativo nos próximos meses.</li><li>Os atalhos levam a registrar um lançamento, ler uma nota, ver séries e pessoas.</li></ul></div>
+    <picture class="tela"><source srcset="telas/inicio-escuro.webp" media="(prefers-color-scheme:dark)"><img src="telas/inicio-claro.webp" width="720" height="900" loading="lazy" decoding="async" alt="Tela inicial com saldo consolidado de R$&nbsp;5.044,45, aviso de que o saldo não cruza o zero, quatro atalhos e a lista dos próximos dias."></picture>
+  </article>
+  <article class="recurso">
+    <div><h3>Contas que se repetem</h3><p>Aluguel, mensalidades, energia e parcelas entram sozinhos nos próximos meses.</p>
+      <ul><li>Fixa: o mesmo valor todo mês.</li><li>Semi-fixa: o valor muda, e o aplicativo estima até você informar o real.</li><li>Parcelamento: número de parcelas definido.</li><li>Encerrar uma série mantém o histórico.</li></ul></div>
+    <picture class="tela"><source srcset="telas/series-escuro.webp" media="(prefers-color-scheme:dark)"><img src="telas/series-claro.webp" width="720" height="878" loading="lazy" decoding="async" alt="Lista de séries recorrentes: aluguel, energia estimada, escola, internet e mercado do mês, cada uma com valor e dia de vencimento."></picture>
+  </article>
+  <article class="recurso">
+    <div><h3>Fluxo do período</h3><p>Compare o que você esperava com o que aconteceu de fato.</p>
+      <ul><li>Veja 1, 2, 3, 6 ou 12 meses seguidos.</li><li>Projeção soma tudo o que está lançado. Executado soma só o que foi pago.</li><li>O saldo de cada conta aparece logo abaixo.</li></ul></div>
+    <picture class="tela"><source srcset="telas/fluxo-escuro.webp" media="(prefers-color-scheme:dark)"><img src="telas/fluxo-claro.webp" width="720" height="900" loading="lazy" decoding="async" alt="Fluxo de dezembro de 2026 a fevereiro de 2027, com créditos, débitos e saldo em duas colunas: projeção e executado."></picture>
+  </article>
+  <article class="recurso">
+    <div><h3>Cartões de crédito</h3><p>Cadastre limite, fechamento, vencimento e a conta que paga cada cartão. As compras ficam reunidas no ciclo da fatura certa.</p>
+      <ul><li>A compra pode ser dividida em até 36 parcelas, e cada uma cai na fatura correspondente.</li><li>A compra não mexe no saldo da conta: o dinheiro sai quando você lança a fatura. Assim nada é contado duas vezes.</li><li>O número do cartão, a validade e o código de segurança não são pedidos.</li></ul></div>
+    <picture class="tela"><source srcset="telas/fatura-escuro.webp" media="(prefers-color-scheme:dark)"><img src="telas/fatura-claro.webp" width="720" height="667" loading="lazy" decoding="async" alt="Compras do cartão da casa no ciclo de 11 de dezembro a 10 de janeiro: restaurante, livraria, papelaria e a primeira de três parcelas de um tênis."></picture>
+  </article>
+  <article class="recurso">
+    <div><h3>Notas fiscais</h3><p>Aponte a câmera para o QR Code do cupom ou digite os 44 números da chave de acesso. O registro funciona sem internet.</p>
+      <ul><li>A nota paga em dinheiro, débito ou PIX já vira uma despesa na data da compra.</li><li>Os produtos podem ser buscados no site da SEFAZ, onde o estado permite, ou digitados à mão.</li><li>Cada fornecedor tem o próprio catálogo de itens.</li></ul></div>
+    <picture class="tela"><source srcset="telas/nota-escuro.webp" media="(prefers-color-scheme:dark)"><img src="telas/nota-claro.webp" width="720" height="667" loading="lazy" decoding="async" alt="Produtos de uma nota de exemplo: arroz, feijão, café, banana, leite e pão, com quantidade e valor."></picture>
+  </article>
+  <article class="recurso">
+    <div><h3>Empréstimos e mesadas</h3><p>Registre o que você emprestou e veja quanto a pessoa deve hoje, já com a correção.</p>
+      <ul><li>Você escolhe a taxa, juros simples ou compostos e a base de cálculo.</li><li>O valor a receber só entra na previsão se você ligar essa opção.</li><li>O dinheiro que está com você, mas é de outra pessoa, aparece separado do disponível.</li><li>A mesada é creditada todo mês, no dia escolhido.</li></ul></div>
+    <picture class="tela"><source srcset="telas/pessoa-escuro.webp" media="(prefers-color-scheme:dark)"><img src="telas/pessoa-claro.webp" width="720" height="1007" loading="lazy" decoding="async" alt="Empréstimo de exemplo para Ana: principal de R$&nbsp;620,33, correção de R$&nbsp;8,27 e R$&nbsp;628,60 devidos hoje, a 1% ao mês."></picture>
+  </article>
+</div></section>
+
+<section aria-labelledby="mais"><div class="folha">
+  <div><h2 id="mais">E no dia a dia</h2></div>
   <dl class="linhas">
-    <div><dt>Contas que se repetem</dt><dd>Aluguel, mensalidades, energia e parcelas entram sozinhos nos próximos meses. Quando o valor muda todo mês, o aplicativo estima e avisa que é estimativa.</dd></div>
-    <div><dt>Notas fiscais</dt><dd>Aponte a câmera para o QR Code do cupom ou digite a chave de acesso. A lista de produtos pode ser buscada no site da SEFAZ ou digitada à mão.</dd></div>
-    <div><dt>Cartões e contas</dt><dd>Acompanhe cada fatura e o saldo de cada conta. A compra no cartão conta uma vez só, na fatura.</dd></div>
-    <div><dt>Dinheiro com outras pessoas</dt><dd>Empréstimos com correção por juros, mesadas e valores que estão na sua conta, mas são de outra pessoa.</dd></div>
-    <div><dt>Fluxo do período</dt><dd>Compare o que você esperava com o que aconteceu, de um a doze meses.</dd></div>
+    <div><dt>Baixa rápida</dt><dd>Deslize a linha para marcar como pago hoje, pelo valor previsto. Se foi em outra data ou por outro valor, informe os dois.</dd></div>
+    <div><dt>Pagamento dividido</dt><dd>Uma despesa pode ter de 2 a 12 partes, como metade no cartão e metade no PIX.</dd></div>
+    <div><dt>Busca e filtros</dt><dd>Procure pela descrição, sem se preocupar com acento, e filtre por conta, vencidos, previstos ou pagos.</dd></div>
+    <div><dt>Mais de um aparelho</dt><dd>Com o backup ligado, os aparelhos da mesma conta Google compartilham a cópia. Na restauração, você vê a prévia antes de confirmar.</dd></div>
+    <div><dt>Ajuda sem internet</dt><dd>O manual vem dentro do aplicativo, em português, inglês e espanhol.</dd></div>
+    <div><dt>Tema claro e escuro</dt><dd>O aplicativo acompanha a configuração do Android.</dd></div>
   </dl>
 </div></section>
 
