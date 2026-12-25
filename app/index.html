@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha Contas: eu vou virar o mês?</title>
+<meta name="description" content="Aplicativo Android de finanças pessoais que mostra o saldo depois de cada lançamento, do passado ao que ainda vem. Funciona sem internet e sem conta.">
+<link rel="canonical" href="https://salesadriano.github.io/minha-contas-privacidade/app/">
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Minha Contas: eu vou virar o mês?">
+<meta property="og:description" content="O saldo depois de cada lançamento, do passado ao que ainda vem. Sem internet e sem conta.">
+<meta property="og:url" content="https://salesadriano.github.io/minha-contas-privacidade/app/">
+<meta property="og:image" content="https://salesadriano.github.io/minha-contas-privacidade/app/compartilhar.png">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400 700;font-display:swap;src:url(fontes/ibm-plex-sans.woff2) format("woff2")}
+:root{--papel:#FBFAF8;--elevada:#FFF;--recuada:#F2F0EC;--tinta:#14181D;--apoio:#4A5460;--meta:#646E7A;--traco:#E3E0DA;--traco-2:#CFCBC3;--marca:#0A4741;--acao:#0F5C55;--sobre-acao:#FBFAF8;--marca-fundo:#DCEDE9;--mais:#15703C;--menos:#A32C24;--menos-fundo:#F8E7E4;--foco:#17766C}
+@media (prefers-color-scheme:dark){:root{--papel:#0E1114;--elevada:#161A1F;--recuada:#12161A;--tinta:#EEF1F3;--apoio:#A9B3BD;--meta:#8A939C;--traco:#262C33;--traco-2:#333B44;--marca:#9FD3CA;--acao:#4FB3A5;--sobre-acao:#0E1114;--marca-fundo:#16302D;--mais:#5CC184;--menos:#F08379;--menos-fundo:#331714;--foco:#4FB3A5}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.folha{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--acao);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:4px}
+.pular{position:absolute;left:-999px}.pular:focus{left:1rem;top:1rem;background:var(--elevada);padding:.75rem 1rem;z-index:9}
+header{border-bottom:1px solid var(--traco)}
+header .folha{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;padding-block:.75rem}
+.marca{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:1.2rem;color:var(--marca);margin-right:auto;letter-spacing:-.01em}
+.marca img{width:36px;height:36px;display:block}
+nav{display:flex;gap:1.5rem}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+h1,h2{line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,4.25rem)}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+.abertura{display:grid;gap:2.5rem;padding-block:3rem 4rem}
+.abertura p{max-width:34rem;color:var(--apoio);margin:1.25rem 0 0}
+.abertura .forte{color:var(--tinta);font-size:1.2rem}
+.acoes{margin-top:1.75rem}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.35rem;border-radius:10px;background:var(--acao);color:var(--sobre-acao);font-weight:600;text-decoration:none}
+.botao:hover{background:var(--marca)}
+.abertura .loja{font-size:.95rem;color:var(--meta)}
+/* a régua */
+.regua{border:1px solid var(--traco-2);border-radius:14px;background:var(--elevada);overflow:hidden;font-variant-numeric:tabular-nums lining-nums}
+fieldset{border:0;margin:0;padding:1rem;border-bottom:1px solid var(--traco)}
+legend{padding:0;float:left;width:100%;font-weight:600;margin-bottom:.6rem}
+.opcoes{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.opcoes label{position:relative;cursor:pointer}
+.opcoes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opcoes span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:.4rem;border:1px solid var(--meta);border-radius:10px;font-size:.92rem;line-height:1.25}
+.opcoes input:checked+span{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao);font-weight:600}
+.opcoes input:focus-visible+span{outline:3px solid var(--foco);outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+.regua th,.regua td{padding:.55rem .35rem;border-bottom:1px solid var(--traco);text-align:right;font-weight:400;white-space:nowrap;font-size:.97rem}
+.regua thead th{font-size:.8rem;color:var(--meta)}
+.regua th:first-child,.regua td:first-child{text-align:left;padding-left:1rem;width:4.2rem;color:var(--apoio)}
+.regua th:nth-child(2),.regua td:nth-child(2){text-align:left;white-space:normal}
+.regua th:last-child,.regua td:last-child{padding-right:1rem}
+.regua .passado td,.regua .passado td:first-child{color:var(--meta)}
+.regua .hoje td,.regua .hoje td:first-child{background:var(--marca-fundo);color:var(--marca);font-weight:700}
+.regua .mais{color:var(--mais)}.regua .menos{color:var(--menos)}
+.passado .mais,.passado .menos{color:var(--meta)}
+.compra td{font-weight:600}
+.regua .zero td,.regua .zero td:first-child{background:var(--menos-fundo);color:var(--menos);font-weight:600}
+.negativo td:last-child{color:var(--menos);font-weight:600}
+.abertura .resposta{margin:0;max-width:none;color:var(--tinta);padding:1rem;font-weight:600;min-height:5.1rem;border-bottom:1px solid var(--traco)}
+.abertura>div{min-width:0}
+.nota{margin:.75rem 0 0;font-size:.9rem;color:var(--meta)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{border-top:1px solid var(--traco);padding-block:3.5rem}
+section>.folha{display:grid;gap:1.75rem}
+.linhas{margin:0}
+.linhas>div{padding:1rem 0;border-bottom:1px solid var(--traco)}
+.linhas>div:first-child{border-top:1px solid var(--traco-2)}
+dt{font-weight:600}dd{margin:.25rem 0 0;color:var(--apoio);max-width:40rem}
+.explica{color:var(--apoio);margin:1rem 0 0;max-width:30rem}
+footer{border-top:1px solid var(--traco);padding-block:2rem;color:var(--meta);font-size:.95rem}
+footer .folha{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;align-items:center}
+footer span{margin-right:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:58rem){
+ .abertura{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4rem;align-items:center;padding-block:4.5rem 5.5rem}
+ section>.folha{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4rem}
+ .linhas>div{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem}dd{margin:0}
+}
+@media (max-width:26rem){.folha{padding-inline:1rem}.regua th,.regua td{padding-inline:.2rem}.regua th,.regua td{font-size:.88rem}.regua th:first-child,.regua td:first-child{padding-left:.75rem;width:3.4rem}.regua th:last-child,.regua td:last-child{padding-right:.75rem}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header><div class="folha">
+  <div class="marca"><img src="marca.svg" alt="" width="36" height="36">Minha Contas</div>
+  <nav aria-label="Principal"><a href="../manual/pt/">Manual</a><a href="../">Privacidade</a></nav>
+</div></header>
+<main id="conteudo">
+<div class="folha abertura">
+  <div>
+    <h1>Eu vou virar o mês?</h1>
+    <p class="forte">O Minha Contas responde mostrando o saldo depois de cada lançamento, do que já passou ao que ainda vem.</p>
+    <p>É um aplicativo Android de finanças pessoais. Funciona sem internet, sem criar conta e sem enviar seus dados ao desenvolvedor.</p>
+    <p class="acoes"><a class="botao" href="../manual/pt/">Ver como funciona no manual</a></p>
+    <p class="loja">A página na Google Play ainda não está aberta ao público. O endereço entra aqui quando abrir.</p>
+  </div>
+  <div>
+    <div class="regua">
+      <fieldset id="simulador" hidden>
+        <legend>E se você comprar uma geladeira de R$&nbsp;1.900?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="compra" value="nada" checked><span>Não comprar</span></label>
+          <label><input type="radio" name="compra" value="vista"><span>À vista</span></label>
+          <label><input type="radio" name="compra" value="quatro"><span>Em 4 parcelas</span></label>
+        </div>
+      </fieldset>
+      <p class="resposta" id="resposta" aria-live="polite">Vira o mês. O menor saldo é R$&nbsp;772,10, em 28 de setembro.</p>
+      <table>
+        <caption class="oculto">Exemplo de régua de saldo, com dados fictícios</caption>
+        <thead><tr><th scope="col">Dia</th><th scope="col">Lançamento</th><th scope="col">Valor</th><th scope="col">Saldo</th></tr></thead>
+        <tbody id="linhas">
+          <tr class="passado"><td>05 set</td><td>✓ Salário</td><td class="mais">+4.200,00</td><td>3.876,40</td></tr>
+          <tr class="passado"><td>10 set</td><td>✓ Aluguel</td><td class="menos">−1.350,00</td><td>2.526,40</td></tr>
+          <tr class="passado"><td>15 set</td><td>✓ Mercado</td><td class="menos">−386,40</td><td>2.140,00</td></tr>
+          <tr class="hoje"><td>18 set</td><td colspan="2">HOJE</td><td>2.140,00</td></tr>
+          <tr><td>22 set</td><td>Energia</td><td class="menos">~ −148,00</td><td>1.992,00</td></tr>
+          <tr><td>25 set</td><td>Internet</td><td class="menos">−99,90</td><td>1.892,10</td></tr>
+          <tr><td>28 set</td><td>Fatura do cartão</td><td class="menos">−1.120,00</td><td>772,10</td></tr>
+          <tr><td>05 out</td><td>Salário</td><td class="mais">+4.200,00</td><td>4.972,10</td></tr>
+          <tr><td>10 out</td><td>Aluguel</td><td class="menos">−1.350,00</td><td>3.622,10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Exemplo com dados fictícios. No aplicativo, a compra é um lançamento que você registra. O sinal ~ marca um valor estimado.</p>
+  </div>
+</div>
+
+<section aria-labelledby="faz"><div class="folha">
+  <div><h2 id="faz">O que você controla nele</h2></div>
+  <dl class="linhas">
+    <div><dt>Contas que se repetem</dt><dd>Aluguel, mensalidades, energia e parcelas entram sozinhos nos próximos meses. Quando o valor muda todo mês, o aplicativo estima e avisa que é estimativa.</dd></div>
+    <div><dt>Notas fiscais</dt><dd>Aponte a câmera para o QR Code do cupom ou digite a chave de acesso. A lista de produtos pode ser buscada no site da SEFAZ ou digitada à mão.</dd></div>
+    <div><dt>Cartões e contas</dt><dd>Acompanhe cada fatura e o saldo de cada conta. A compra no cartão conta uma vez só, na fatura.</dd></div>
+    <div><dt>Dinheiro com outras pessoas</dt><dd>Empréstimos com correção por juros, mesadas e valores que estão na sua conta, mas são de outra pessoa.</dd></div>
+    <div><dt>Fluxo do período</dt><dd>Compare o que você esperava com o que aconteceu, de um a doze meses.</dd></div>
+  </dl>
+</div></section>
+
+<section aria-labelledby="sai"><div class="folha">
+  <div><h2 id="sai">O que sai do seu aparelho</h2><p class="explica">Seus registros ficam num banco de dados no próprio aparelho. O aplicativo só usa a internet nestes três casos.</p></div>
+  <dl class="linhas">
+    <div><dt>Backup, se você ligar</dt><dd>A cópia vai para uma planilha na sua própria conta Google. O aplicativo só acessa essa planilha.</dd></div>
+    <div><dt>Nome da loja</dt><dd>Ao registrar uma nota sem o nome do emitente, o aplicativo envia só o CNPJ da loja a serviços públicos de consulta.</dd></div>
+    <div><dt>Produtos da nota</dt><dd>O site da SEFAZ abre somente quando você pede para buscar os produtos.</dd></div>
+  </dl>
+</div></section>
+</main>
+<footer><div class="folha"><span>Minha Contas, para Android. Em português, inglês e espanhol.</span><a href="../manual/">Manual</a><a href="../">Política de privacidade</a></div></footer>
+<script>
+(function(){
+  // Valores em centavos, como no aplicativo: nada de fração de real.
+  var futuro=[['2','22 set','Energia',-14800,1],['2','25 set','Internet',-9990],['2','28 set','Fatura do cartão',-112000],['3','05 out','Salário',420000],['3','10 out','Aluguel',-135000]];
+  var compras={nada:[],vista:[['1','20 set','Geladeira',-190000]],quatro:[['1','20 set','1/4 Geladeira',-47500],['4','20 out','2/4 Geladeira',-47500]]};
+  var meses={set:'setembro',out:'outubro'};
+  function reais(c){var a=Math.abs(c);return (c<0?'−':'')+String(Math.floor(a/100)).replace(/\B(?=(\d{3})+$)/g,'.')+','+String(a%100).padStart(2,'0')}
+  function porExtenso(d){var p=d.split(' ');return Number(p[0])+' de '+meses[p[1]]}
+  function linha(classe,celulas){var tr=document.createElement('tr');if(classe)tr.className=classe;celulas.forEach(function(c){var td=document.createElement('td');td.textContent=c[0];if(c[1])td.className=c[1];if(c[2])td.colSpan=c[2];tr.appendChild(td)});return tr}
+  var corpo=document.getElementById('linhas'),resposta=document.getElementById('resposta');
+  function montar(escolha){
+    while(corpo.children.length>4)corpo.removeChild(corpo.lastChild);
+    var saldo=214000,menor=saldo,quando='18 set',cruzou='';
+    futuro.concat(compras[escolha]).sort(function(a,b){return a[0]-b[0]}).forEach(function(l){
+      var antes=saldo;saldo+=l[3];
+      if(saldo<menor){menor=saldo;quando=l[1]}
+      if(antes>=0&&saldo<0&&!cruzou){cruzou=l[1];corpo.appendChild(linha('zero',[[l[1]],['O saldo fica negativo aqui','',3]]))}
+      corpo.appendChild(linha((l[2].indexOf('Geladeira')>=0?'compra ':'')+(saldo<0?'negativo':''),[[l[1]],[l[2]],[(l[4]?'~\u00a0':'')+(l[3]>0?'+':'')+reais(l[3]),l[3]>0?'mais':'menos'],[reais(saldo)]]));
+    });
+    resposta.textContent=cruzou?'Não vira o mês. O saldo fica negativo em '+porExtenso(cruzou)+' e chega a −R$\u00a0'+reais(-menor)+' em '+porExtenso(quando)+'.':'Vira o mês. O menor saldo é R$\u00a0'+reais(menor)+', em '+porExtenso(quando)+'.';
+  }
+  var s=document.getElementById('simulador');s.hidden=false;
+  s.addEventListener('change',function(e){montar(e.target.value)});
+  var m=s.querySelector('input:checked');if(m)montar(m.value);
+})();
+</script>
+</body>
+</html>
