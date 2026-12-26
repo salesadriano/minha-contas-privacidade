@@ -222,7 +222,7 @@
       </div>
       <h1>Política de Privacidade</h1>
       <p>Quais dados o aplicativo trata, onde ficam, quando saem do seu aparelho e como apagá-los</p>
-      <div class="badge-status">Última atualização: 25 de dezembro de 2026 · Versão 1.2.1</div>
+      <div class="badge-status">Última atualização: 26 de dezembro de 2026 · Versão 1.2.2</div>
     </div>
   </header>
 
@@ -280,7 +280,7 @@
             <tr>
               <td><strong>Câmera</strong><br><code>android.permission.CAMERA</code></td>
               <td>Ler o QR Code de cupons fiscais (NFC-e).</td>
-              <td>Apenas lê o código. O aplicativo não tira fotos, não grava vídeo e não envia imagem a lugar nenhum. O texto do QR Code fica guardado na nota fiscal, no seu aparelho.</td>
+              <td>Apenas lê o código. O aplicativo não tira fotos, não grava vídeo e não envia imagem a lugar nenhum. O texto do QR Code fica guardado na nota fiscal, no seu aparelho. A leitura usa um componente da Google, descrito na seção 3.4.</td>
             </tr>
             <tr>
               <td><strong>Internet</strong><br><code>android.permission.INTERNET</code></td>
@@ -296,6 +296,21 @@
               <td><strong>Armazenamento</strong><br><code>READ_EXTERNAL_STORAGE</code> e <code>WRITE_EXTERNAL_STORAGE</code>, só até o Android 12</td>
               <td>Exigida pela biblioteca de arquivos em versões antigas do Android.</td>
               <td>O aplicativo só grava a cópia que você pedir ao exportar (seção 7).</td>
+            </tr>
+            <tr>
+              <td><strong>Estado da rede, execução em segundo plano e início com o aparelho</strong><br><code>ACCESS_NETWORK_STATE</code>, <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> e <code>RECEIVE_BOOT_COMPLETED</code></td>
+              <td>Incluídas por bibliotecas que o aplicativo usa.</td>
+              <td>Não dão acesso a arquivos, contatos, localização nem a outros dados pessoais.</td>
+            </tr>
+            <tr>
+              <td><strong>Biometria</strong><br><code>USE_BIOMETRIC</code> e <code>USE_FINGERPRINT</code></td>
+              <td>Incluídas pela biblioteca do cofre de segurança (seção 3.1).</td>
+              <td>O aplicativo não pede a sua biometria nem tem acesso a ela.</td>
+            </tr>
+            <tr>
+              <td><strong>Origem da instalação</strong><br><code>BIND_GET_INSTALL_REFERRER_SERVICE</code></td>
+              <td>Incluída por uma biblioteca que o aplicativo usa. Permite perguntar à Google Play de onde veio a instalação.</td>
+              <td>O aplicativo não faz essa consulta.</td>
             </tr>
             <tr>
               <td><strong>Microfone</strong></td>
@@ -315,11 +330,11 @@
 
     <div class="card">
       <h2 id="secao-3">3. Serviços externos: quando o app se conecta à internet</h2>
-      <p>O aplicativo se conecta à internet em três situações. Nesta versão, não há uma chave no aplicativo para desligar esses envios. Eles acontecem apenas nas situações abaixo. Se você não usa a sincronização, não registra notas fiscais com CNPJ sem nome do emitente e não toca em "Buscar no site da SEFAZ" ou "Buscar dados na SEFAZ", nenhum desses envios ocorre.</p>
+      <p>O aplicativo se conecta à internet, para prestar as funções dele, em três situações (3.1 a 3.3). Além delas, o componente da Google que lê o QR Code pode enviar dados de diagnóstico (3.4). Nesta versão, não há uma chave no aplicativo para desligar esses envios. Eles acontecem apenas nas situações abaixo. Se você não usa a sincronização, não registra notas fiscais com CNPJ sem nome do emitente e não toca em "Buscar no site da SEFAZ" ou "Buscar dados na SEFAZ", nenhum desses três envios ocorre.</p>
 
       <h3>3.1. Google Drive e Google Sheets (sincronização opcional)</h3>
       <ul>
-        <li><strong>Quando ocorre:</strong> somente se você conectar a sua Conta Google no aplicativo. Depois de conectada, a sincronização é automática: roda ao abrir o aplicativo, ao deixá-lo em segundo plano e periodicamente, até você desconectar. Sem conexão, nada é enviado à Google.</li>
+        <li><strong>Quando ocorre:</strong> somente se você conectar a sua Conta Google no aplicativo. Depois de conectada, a sincronização é automática: roda ao abrir o aplicativo, ao deixá-lo em segundo plano e periodicamente, até você desconectar. Sem essa conexão, nenhum registro seu é enviado à Google.</li>
         <li><strong>Como funciona:</strong> a conexão usa o padrão OAuth 2.0 com PKCE, diretamente entre o seu aparelho e a Google. Você autoriza apenas o escopo <code>https://www.googleapis.com/auth/drive.file</code>. Com ele, o aplicativo acessa somente a planilha que ele mesmo cria na sua conta. Não há acesso a fotos, e-mails, contatos nem a outros arquivos do seu Google Drive.</li>
         <li><strong>O que é enviado:</strong> a base inteira do aplicativo, gravada na planilha da sua conta Google. Isso inclui contas, lançamentos, planejamento, pessoas e empréstimos cadastrados, notas fiscais (com chave de acesso, emitente, itens e o texto do QR Code), itens comprados e catálogo de itens.</li>
         <li><strong>Tokens de acesso:</strong> ficam no cofre de segurança do aparelho (Android Keystore, pelo Expo SecureStore). Eles são enviados apenas à Google e ficam fora do backup automático do Android (seção 6).</li>
@@ -343,6 +358,14 @@
         <li><strong>Conexão sem criptografia:</strong> alguns portais estaduais ainda funcionam apenas em http, sem criptografia. Nesses casos, o tráfego pode ser lido por terceiros na rede.</li>
         <li><strong>Endereço de origem:</strong> o endereço aberto pode vir do QR Code do cupom e, por isso, nem sempre pertence a um portal da SEFAZ.</li>
       </ul>
+
+      <h3>3.4. Leitor de QR Code (componente da Google)</h3>
+      <ul>
+        <li><strong>O que é:</strong> a leitura do QR Code usa o ML Kit, um componente da Google incluído no aplicativo. Ele traz partes do Firebase e um serviço de envio de dados de diagnóstico da própria Google.</li>
+        <li><strong>O que pode ser enviado à Google:</strong> segundo a <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">documentação da Google</a>, o ML Kit coleta, para diagnóstico e análise de uso, modelo do aparelho e versão do Android, nome e versão do aplicativo, identificadores da instalação, desempenho, configuração usada, tamanho dos dados lidos e códigos de erro. A Google informa que esses dados vão criptografados e não são repassados a terceiros. A imagem da câmera e o texto do QR Code não aparecem nessa lista.</li>
+        <li><strong>O que nós fazemos:</strong> não pedimos, não recebemos e não usamos esses dados. Seus lançamentos, contas e notas não são entregues a esse componente; ele recebe só a imagem da câmera enquanto você lê um código.</li>
+        <li><strong>Como desligar:</strong> esta versão não tem uma opção para desligar esse envio. Você pode registrar a nota digitando a chave de acesso, sem usar a câmera, mas não podemos garantir que isso impeça todo envio do componente.</li>
+      </ul>
     </div>
 
     <div class="card">
@@ -354,7 +377,7 @@
       <h2 id="secao-5">5. Compartilhamento e venda</h2>
       <ul>
         <li>Não vendemos, não alugamos e não cedemos seus dados a corretores de dados, anunciantes ou empresas de marketing.</li>
-        <li>Os dados saem do aparelho somente para os serviços das seções 3.1 a 3.3, nas condições descritas, e para o destino que você escolher ao exportar um arquivo (seção 7).</li>
+        <li>Os dados saem do aparelho somente para os serviços da seção 3, nas condições descritas, e para o destino que você escolher ao exportar um arquivo (seção 7).</li>
         <li>Não há intermediação do desenvolvedor. Nenhum servidor nosso recebe ou repassa seus dados.</li>
       </ul>
     </div>
@@ -421,7 +444,8 @@
     <div class="card">
       <h2 id="secao-11">11. Telemetria, rastreamento e anúncios</h2>
       <ul>
-        <li>O aplicativo não contém SDKs de análise de uso, telemetria, relatórios de falhas ou publicidade, como Firebase, Google Analytics, AdMob ou Sentry.</li>
+        <li>O Minha Contas não tem publicidade nem recebe dados sobre o seu uso, e não contém Google Analytics, AdMob ou Sentry.</li>
+        <li><strong>Exceção:</strong> o leitor de QR Code usa o ML Kit, da Google, que traz partes do Firebase e pode enviar à Google dados de diagnóstico e de uso do próprio componente (seção 3.4).</li>
         <li>O aplicativo não coleta o ID de publicidade do Android.</li>
         <li>Ressalva: os sites abertos na consulta da SEFAZ (seção 3.3) e a Google Play podem coletar dados conforme as políticas próprias deles.</li>
       </ul>
@@ -449,7 +473,7 @@
   </main>
 
   <footer>
-    <p>Minha Contas · Versão 1.2.1 · Última atualização: 25 de dezembro de 2026</p>
+    <p>Minha Contas · Versão 1.2.2 · Última atualização: 26 de dezembro de 2026</p>
   </footer>
 
 </body>
