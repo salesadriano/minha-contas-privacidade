@@ -222,7 +222,7 @@
       </div>
       <h1>Política de Privacidade</h1>
       <p>Quais dados o aplicativo trata, onde ficam, quando saem do seu aparelho e como apagá-los</p>
-      <div class="badge-status">Última atualização: 26 de dezembro de 2026 · Versão 1.2.3</div>
+      <div class="badge-status">Última atualização: 26 de dezembro de 2026 · Versão 1.4.0</div>
     </div>
   </header>
 
@@ -262,6 +262,7 @@
         <li>Os seus registros não são enviados a servidores do desenvolvedor. O desenvolvedor não recebe, não guarda e não tem acesso aos seus dados.</li>
         <li>Os dados só saem do aparelho nas situações descritas nas seções 3, 6 e 7.</li>
         <li>O banco de dados local não recebe criptografia própria do aplicativo. Ele fica protegido pelo isolamento de armazenamento do Android e, quando ativada no aparelho, pela criptografia do próprio sistema.</li>
+        <li>A escolha do bloqueio ao abrir fica só no aparelho. O bloqueio protege a tela do aplicativo; não cifra os dados.</li>
       </ul>
     </div>
 
@@ -280,7 +281,7 @@
             <tr>
               <td><strong>Câmera</strong><br><code>android.permission.CAMERA</code></td>
               <td>Ler o QR Code de cupons fiscais (NFC-e).</td>
-              <td>Apenas lê o código. O aplicativo não tira fotos, não grava vídeo e não envia imagem a lugar nenhum. O texto do QR Code fica guardado na nota fiscal, no seu aparelho. A leitura usa um componente da Google, descrito na seção 3.4.</td>
+              <td>Apenas lê o código. O aplicativo não tira fotos, não grava vídeo e não envia imagem a lugar nenhum. O texto do QR Code fica guardado na nota fiscal, no seu aparelho.</td>
             </tr>
             <tr>
               <td><strong>Internet</strong><br><code>android.permission.INTERNET</code></td>
@@ -298,14 +299,24 @@
               <td>O aplicativo só grava a cópia que você pedir ao exportar (seção 7).</td>
             </tr>
             <tr>
-              <td><strong>Estado da rede, execução em segundo plano e início com o aparelho</strong><br><code>ACCESS_NETWORK_STATE</code>, <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> e <code>RECEIVE_BOOT_COMPLETED</code></td>
+              <td><strong>Notificações</strong><br><code>android.permission.POST_NOTIFICATIONS</code>, Android 13 ou mais novo</td>
+              <td>Mostrar o lembrete de vencimento.</td>
+              <td>Pedida só quando você liga o lembrete em Mais. O aviso é criado e agendado no próprio aparelho, e nada é enviado. Ele traz a quantidade de contas e o dia; com "Mostrar detalhes no aviso", também a descrição e o valor.</td>
+            </tr>
+            <tr>
+              <td><strong>Início com o aparelho</strong><br><code>RECEIVE_BOOT_COMPLETED</code></td>
+              <td>Agendar de novo os avisos do lembrete depois de o aparelho reiniciar; bibliotecas que o aplicativo usa também a incluem.</td>
+              <td>Não dá acesso a dado nenhum.</td>
+            </tr>
+            <tr>
+              <td><strong>Estado da rede e execução em segundo plano</strong><br><code>ACCESS_NETWORK_STATE</code>, <code>WAKE_LOCK</code> e <code>FOREGROUND_SERVICE</code></td>
               <td>Incluídas por bibliotecas que o aplicativo usa.</td>
               <td>Não dão acesso a arquivos, contatos, localização nem a outros dados pessoais.</td>
             </tr>
             <tr>
               <td><strong>Biometria</strong><br><code>USE_BIOMETRIC</code> e <code>USE_FINGERPRINT</code></td>
-              <td>Incluídas pela biblioteca do cofre de segurança (seção 3.1).</td>
-              <td>O aplicativo não pede a sua biometria nem tem acesso a ela.</td>
+              <td>Bloquear a tela do aplicativo, se você ligar o bloqueio ao abrir em Mais. Vem desligado.</td>
+              <td>O Android confere a digital, o rosto ou a senha, o padrão ou o PIN do aparelho e responde só se deu certo. O aplicativo não vê nem guarda a sua biometria nem a sua senha.</td>
             </tr>
             <tr>
               <td><strong>Origem da instalação</strong><br><code>BIND_GET_INSTALL_REFERRER_SERVICE</code></td>
@@ -330,7 +341,7 @@
 
     <div class="card">
       <h2 id="secao-3">3. Serviços externos: quando o app se conecta à internet</h2>
-      <p>O aplicativo se conecta à internet, para prestar as funções dele, em três situações (3.1 a 3.3). Além delas, o componente da Google que lê o QR Code pode enviar dados de diagnóstico (3.4). A consulta de CNPJ (3.2) e a consulta de notas no site da SEFAZ (3.3) podem ser desligadas: abra <strong>Mais</strong> e, em <strong>Privacidade</strong>, desligue <strong>Consultas on-line</strong>. A chave vem ligada, vale só neste aparelho e, desligada, nenhuma dessas duas consultas sai dele; você continua registrando notas e digitando o nome da loja e os produtos. A sincronização (3.1) não depende dessa chave: ela só existe se você conectar a sua Conta Google, e termina quando você desconecta. Os envios acontecem apenas nas situações abaixo. Se você não usa a sincronização, não registra notas fiscais com CNPJ sem nome do emitente e não toca em "Buscar no site da SEFAZ" ou "Buscar dados na SEFAZ", nenhum desses três envios ocorre.</p>
+      <p>O aplicativo se conecta à internet, para prestar as funções dele, em três situações (3.1 a 3.3). A consulta de CNPJ (3.2) e a consulta de notas no site da SEFAZ (3.3) podem ser desligadas: abra <strong>Mais</strong> e, em <strong>Privacidade</strong>, desligue <strong>Consultas on-line</strong>. A chave vem ligada, vale só neste aparelho e, desligada, nenhuma dessas duas consultas sai dele; você continua registrando notas e digitando o nome da loja e os produtos. A sincronização (3.1) não depende dessa chave: ela só existe se você conectar a sua Conta Google, e termina quando você desconecta. Os envios acontecem apenas nas situações abaixo. Se você não usa a sincronização, não registra notas fiscais com CNPJ sem nome do emitente e não toca em "Buscar no site da SEFAZ" ou "Buscar dados na SEFAZ", nenhum desses três envios ocorre.</p>
 
       <h3>3.1. Google Drive e Google Sheets (sincronização opcional)</h3>
       <ul>
@@ -357,14 +368,6 @@
         <li><strong>Responsabilidade do site:</strong> o site é mantido pela SEFAZ ou pelo órgão responsável, que define as regras dele. Ele pode gravar dados durante a sessão e pode exibir verificação CAPTCHA de terceiros, como o Google reCAPTCHA ou o hCaptcha, que recebem dados da página como em qualquer navegador.</li>
         <li><strong>Conexão sem criptografia:</strong> o aplicativo só permite conexão sem criptografia (http) com endereços do governo (gov.br e seus subdomínios), porque alguns portais estaduais podem atender apenas assim. Nesses casos, o tráfego, inclusive a chave de acesso, pode ser lido por terceiros na rede. Endereço em http fora de gov.br não é aberto: o aplicativo explica o motivo e oferece tentar com conexão segura (https).</li>
         <li><strong>Endereço de origem:</strong> o endereço aberto pode vir do QR Code do cupom e, por isso, nem sempre pertence a um portal da SEFAZ. O endereço do QR Code costuma conter a chave de acesso, e por isso ela chega ao site desse endereço quando ele é aberto.</li>
-      </ul>
-
-      <h3>3.4. Leitor de QR Code (componente da Google)</h3>
-      <ul>
-        <li><strong>O que é:</strong> a leitura do QR Code usa o ML Kit, um componente da Google incluído no aplicativo. Ele traz partes do Firebase e um serviço de envio de dados de diagnóstico da própria Google.</li>
-        <li><strong>O que pode ser enviado à Google:</strong> segundo a <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">documentação da Google</a>, o ML Kit coleta, para diagnóstico e análise de uso, modelo do aparelho e versão do Android, nome e versão do aplicativo, identificadores da instalação, desempenho, configuração usada, tamanho dos dados lidos e códigos de erro. A Google informa que esses dados vão criptografados e não são repassados a terceiros. A imagem da câmera e o texto do QR Code não aparecem nessa lista.</li>
-        <li><strong>O que nós fazemos:</strong> não pedimos, não recebemos e não usamos esses dados. Seus lançamentos, contas e notas não são entregues a esse componente; ele recebe só a imagem da câmera enquanto você lê um código.</li>
-        <li><strong>Como desligar:</strong> esta versão não tem uma opção para desligar esse envio. Você pode registrar a nota digitando a chave de acesso, sem usar a câmera, mas não podemos garantir que isso impeça todo envio do componente.</li>
       </ul>
     </div>
 
@@ -393,9 +396,10 @@
     <div class="card">
       <h2 id="secao-7">7. Arquivos que você exporta</h2>
       <ul>
-        <li><strong>Exportar:</strong> o aplicativo gera uma cópia do banco de dados e abre o menu de compartilhamento do Android. O destino é escolhido por você, como outro aplicativo, e-mail ou armazenamento do aparelho. Depois de enviado, o arquivo passa a seguir as regras do destino escolhido. Ele contém todos os seus dados financeiros, então guarde-o com cuidado.</li>
-        <li><strong>Importar:</strong> esta versão não importa arquivos. A restauração lê a planilha da sua conta Google (seção 3.1).</li>
-        <li><strong>Arquivos temporários:</strong> a cópia gerada para exportação pode permanecer na pasta temporária do aplicativo até que o sistema a remova.</li>
+        <li><strong>Exportar:</strong> o aplicativo gera uma cópia do banco de dados e abre o menu de compartilhamento do Android. O destino é escolhido por você, como outro aplicativo, e-mail ou armazenamento do aparelho. Depois de enviado, o arquivo passa a seguir as regras do destino escolhido. Ele contém todos os seus dados financeiros, então guarde-o com cuidado. Você pode proteger o arquivo com uma senha. O aplicativo não a guarda nem a envia, e não há como recuperá-la; se você permitir, o preenchimento automático do aparelho pode guardá-la.</li>
+        <li><strong>Restaurar de um arquivo:</strong> você escolhe um arquivo exportado pelo aplicativo. Ele é copiado para a área privada do aplicativo e conferido no próprio aparelho, sem conta e sem internet; nada do conteúdo é enviado a terceiros. Se você confirmar, os dados do aparelho são substituídos pelos do arquivo, e o arquivo escolhido não é alterado. A restauração pela conta Google (seção 3.1) continua disponível.</li>
+        <li><strong>Arquivos temporários:</strong> a cópia gerada para exportação pode permanecer na pasta temporária do aplicativo até a exportação seguinte ou até que o sistema a remova. Com senha, a cópia sem proteção usada no processo é apagada ao terminar; se o aplicativo for fechado no meio, ela é apagada na abertura seguinte. A cópia usada para conferir um arquivo escolhido é apagada ao desistir, ao recusar o arquivo ou na abertura seguinte.</li>
+        <li><strong>Cópia dos dados anteriores:</strong> antes de substituir os dados por um arquivo, o aplicativo guarda no aparelho uma cópia da base atual e a apaga quando abre com os dados restaurados. Se uma volta a esses dados for pedida e não se completar, a cópia fica até você voltar ou apagá-la na tela de restaurar de um arquivo, ou até uma restauração nova.</li>
       </ul>
     </div>
 
@@ -445,7 +449,6 @@
       <h2 id="secao-11">11. Telemetria, rastreamento e anúncios</h2>
       <ul>
         <li>O Minha Contas não tem publicidade nem recebe dados sobre o seu uso, e não contém Google Analytics, AdMob ou Sentry.</li>
-        <li><strong>Exceção:</strong> o leitor de QR Code usa o ML Kit, da Google, que traz partes do Firebase e pode enviar à Google dados de diagnóstico e de uso do próprio componente (seção 3.4).</li>
         <li>O aplicativo não coleta o ID de publicidade do Android.</li>
         <li>Ressalva: os sites abertos na consulta da SEFAZ (seção 3.3) e a Google Play podem coletar dados conforme as políticas próprias deles.</li>
       </ul>
@@ -473,7 +476,7 @@
   </main>
 
   <footer>
-    <p>Minha Contas · Versão 1.2.3 · Última atualização: 26 de dezembro de 2026</p>
+    <p>Minha Contas · Versão 1.4.0 · Última atualização: 26 de dezembro de 2026</p>
   </footer>
 
 </body>
